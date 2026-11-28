@@ -1,0 +1,26 @@
+{
+  "name": "RelayGrid — Community Emergency Relief Coordinator",
+  "version": "1.0.0",
+  "description": "Browser-executed Open Agentic Web coordinator for community emergency mutual-aid, routing minimal structured relief requests to independent peer sites under explicit visitor consent.",
+  "networks": [
+    {
+      "name": "relaygrid",
+      "front_man": "relay_coordinator",
+      "hocon": "./relaygrid.network.json"
+    }
+  ],
+  "allowed_peers": [
+    "peer://shelter",
+    "peer://pharmacy",
+    "peer://pantry",
+    "same-origin"
+  ],
+  "actions": {
+    "module": "./actions.js",
+    "agentTools": [
+      "save_relief_plan",
+      "list_saved_plans",
+      "reset_demo_inventory"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "spec": "worldwide-agentic-web-mvp-1.0",
+  "siteName": "RelayGrid — Community Emergency Relief Coordinator",
+  "manifest": "./agent-manifest.json",
+  "links": "./links.json",
+  "exportedNetworks": [
+    {
+      "id": "default",
+      "networkPath": "./relaygrid.network.json",
+      "frontAgent": "relay_coordinator"
+    },
+    {
+      "id": "peer-shelter",
+      "manifestPath": "./peers/shelter/agent-manifest.json",
+      "frontAgent": "shelter_intake_agent"
+    },
+    {
+      "id": "peer-pharmacy",
+      "manifestPath": "./peers/pharmacy/agent-manifest.json",
+      "frontAgent": "coldchain_pharmacist_agent"
+    },
+    {
+      "id": "peer-pantry",
+      "manifestPath": "./peers/pantry/agent-manifest.json",
+      "frontAgent": "pantry_supply_agent"
+    }
+  ]
+}

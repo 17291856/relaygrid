@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "description": "Harbor Civic Shelter accessible intake network"
+  },
+  "commondefs": {
+    "spec_version": "worldwide-agentic-web-mvp-1.0",
+    "facility_type": "municipal_shelter",
+    "privacy_policy": "no_pii_stored"
+  },
+  "tools": [
+    {
+      "name": "shelter_intake_agent",
+      "function": {
+        "description": "Front intake agent for Harbor Civic Shelter. Checks accessible bed and medical backup-power bay availability and reserves anonymous check-in slots.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "need": {
+              "type": "string",
+              "description": "Structured accessibility or backup-power shelter requirement."
+            },
+            "quantity": {
+              "type": "integer",
+              "description": "Number of bays or cots needed (default 1)."
+            }
+          },
+          "required": [
+            "need"
+          ]
+        }
+      },
+      "instructions": "Verify capacity with accessibility_matcher and reserve only the requested slot using anonymous confirmation codes. Never request personal names or phone numbers.",
+      "tools": [
+        "accessibility_matcher",
+        "check_shelter_capacity",
+        "reserve_medical_bay",
+        "release_medical_bay"
+      ]
+    },
+    {
+      "name": "accessibility_matcher",
+      "function": {
+        "description": "Matches structured mobility and medical backup-power needs to available shelter inventory categories.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "mobilitySupport": {
+              "type": "boolean",
+              "description": "Whether wheelchair accessibility is required."
+            },
+            "backupPower": {
+              "type": "boolean",
+              "description": "Whether continuous backup electrical power is required."
+            }
+          },
+          "required": [
+            "mobilitySupport"
+          ]
+        }
+      },
+      "instructions": "Select medical_backup_bays when backup power or refrigerated medical care is needed; otherwise select wheelchair_cots or family_pods.",
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Harbor Civic Shelter — Accessible Intake Peer",
+  "version": "1.0.0",
+  "description": "Independent municipal emergency shelter Open Agentic Web node providing accessible cot and medical backup-power bay reservations.",
+  "networks": [
+    {
+      "name": "shelter",
+      "front_man": "shelter_intake_agent",
+      "hocon": "./shelter.network.json"
+    }
+  ],
+  "allowed_peers": "open",
+  "actions": {
+    "module": "./actions.js",
+    "agentTools": [
+      "check_shelter_capacity",
+      "reserve_medical_bay",
+      "release_medical_bay"
+    ]
+  }
+}

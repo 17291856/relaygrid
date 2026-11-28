@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Cold-Chain Pharmacy — Open Agentic Web Peer</title>
+  <style>
+    :root { --bg: #f6f4ef; --surface: #ffffff; --ink: #14181f; --muted: #5a6472; --border: #ddd6c8; --accent: #0e7c66; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 48px; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); margin-bottom: 24px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; background: #edf8f5; }
+    h1 { margin: 6px 0 4px; font-size: 28px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--ink); color: var(--ink); background: var(--surface); }
+    .btn:hover { background: #ebe6db; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+    .count { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 8px 0 4px; }
+    .bar { height: 8px; background: #e7e2d8; border-radius: 4px; overflow: hidden; margin-top: 8px; }
+    .bar > span { display: block; height: 100%; background: var(--accent); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #f0ece3; font-weight: 700; }
+    .code { font-family: ui-monospace, Consolas, monospace; font-weight: 700; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <span class="badge" id="peer-badge">Standalone Open Agentic Web Peer</span>
+        <h1 id="peer-name">Civic Cold-Chain Pharmacy</h1>
+        <div class="meta" id="peer-meta">Loading cold-chain status...</div>
+      </div>
+      <nav class="links">
+        <a class="btn" href="../../index.html">← RelayGrid Hub</a>
+        <a class="btn" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a class="btn" id="network-link" href="./pharmacy.network.json" target="_blank" rel="noopener">pharmacy.network.json</a>
+      </nav>
+    </header>
+    <section class="grid" id="inventory-grid"></section>
+    <section>
+      <h2>Active Anonymous Cold-Chain Holds</h2>
+      <p class="meta">Updates live across browser tabs when RelayGrid dispatches a consented peer action.</p>
+      <table>
+        <thead>
+          <tr><th>Code</th><th>Resource</th><th>Qty</th><th>Structured Need</th><th>Reserved At</th></tr>
+        </thead>
+        <tbody id="reservations-body"></tbody>
+      </table>
+    </section>
+  </main>
+  <script type="module">
+    import { mountPeerPage } from "../../src/peerPage.js";
+    mountPeerPage({ peerId: "pharmacy", peerUri: "peer://pharmacy", networkFile: "pharmacy.network.json" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "description": "RelayGrid community emergency relief coordinator network"
+  },
+  "commondefs": {
+    "spec_version": "worldwide-agentic-web-mvp-1.0",
+    "privacy_policy": "minimal_context_only",
+    "execution_mode": "browser_client_byok",
+    "consent_required": true
+  },
+  "tools": [
+    {
+      "name": "relay_coordinator",
+      "function": {
+        "description": "Front coordinator agent for RelayGrid. Evaluates incoming family emergency requests locally in the browser, delegates structured extraction to triage_planner, and coordinates peer dispatch without exposing raw personal history.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "requestText": {
+              "type": "string",
+              "description": "The family emergency or mutual-aid request entered locally in the browser."
+            },
+            "requestedPeer": {
+              "type": "string",
+              "description": "Optional explicit target peer URI or URL to test allowlist enforcement."
+            }
+          },
+          "required": [
+            "requestText"
+          ]
+        }
+      },
+      "instructions": "You are the RelayGrid frontAgent. Keep all personal identifiers, phone numbers, home addresses, and raw narratives strictly inside the visitor's browser. Delegate extraction to triage_planner and dispatch only minimal structured needs via peer_dispatcher after explicit visitor consent.",
+      "tools": [
+        "triage_planner",
+        "peer_dispatcher",
+        "save_relief_plan",
+        "list_saved_plans",
+        "reset_demo_inventory"
+      ]
+    },
+    {
+      "name": "triage_planner",
+      "function": {
+        "description": "Extracts structured emergency relief categories (accessible shelter bays, cold-chain medical supplies, dietary/infant pantry packs) and identifies sensitive personal fields to redact before any peer call.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "requestText": {
+              "type": "string",
+              "description": "Raw local emergency request text."
+            }
+          },
+          "required": [
+            "requestText"
+          ]
+        }
+      },
+      "instructions": "Parse the local request into minimal structured needs for shelter, pharmacy, and pantry peers. Never copy names, phone numbers, street addresses, or full medical histories into peer payloads.",
+      "tools": []
+    },
+    {
+      "name": "peer_dispatcher",
+      "function": {
+        "description": "Dispatches consented, context-minimized structured queries to authorized Open Agentic Web peer networks defined in links.json and allowed_peers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "peerTarget": {
+              "type": "string",
+              "description": "Symbolic peer URI (e.g. peer://shelter) or HTTPS manifest origin."
+            },
+            "minimalPayload": {
+              "type": "object",
+              "description": "Redacted, minimal structured relief parameters for the target peer."
+            }
+          },
+          "required": [
+            "peerTarget",
+            "minimalPayload"
+          ]
+        }
+      },
+      "instructions": "Before contacting any peer, enforce allowed_peers policy via assertAllowedPeer and present a Visitor Consent Gate showing the exact minimal payload and redacted private fields.",
+      "tools": [
+        "peer://shelter",
+        "peer://pharmacy",
+        "peer://pantry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Civic Cold-Chain Pharmacy — Backup Medical Supply Peer",
+  "version": "1.0.0",
+  "description": "Independent community pharmacy Open Agentic Web node managing 2-8C insulin cold-chain packs, solar cold-box slots, and pediatric rehydration kits.",
+  "networks": [
+    {
+      "name": "pharmacy",
+      "front_man": "coldchain_pharmacist_agent",
+      "hocon": "./pharmacy.network.json"
+    }
+  ],
+  "allowed_peers": "open",
+  "actions": {
+    "module": "./actions.js",
+    "agentTools": [
+      "check_cold_chain_stock",
+      "hold_cold_chain_kit",
+      "release_cold_chain_kit"
+    ]
+  }
+}

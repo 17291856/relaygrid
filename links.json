@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "relaygrid": {
+      "peer://shelter": "./peers/shelter/agent-manifest.json",
+      "peer://pharmacy": "./peers/pharmacy/agent-manifest.json",
+      "peer://pantry": "./peers/pantry/agent-manifest.json"
+    }
+  }
+}

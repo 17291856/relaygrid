@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayGrid — Open Agentic Web Emergency Mutual-Aid Hub</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <h1>RelayGrid</h1>
+      </div>
+      <p class="tagline">Open Agentic Web · Decentralized Community Relief &amp; Spec Validator</p>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="pill pill-runtime" id="runtime-pill">Zero-Key Local Runtime</span>
+      <span class="pill pill-webmcp" id="webmcp-pill" title="Browser WebMCP navigator.modelContext status">WebMCP Checking…</span>
+      <button type="button" class="btn btn-secondary" id="open-byok-btn">Configure BYOK / Otari</button>
+      <button type="button" class="btn btn-outline" id="reset-demo-btn">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- Left Column: Family Need & 1-Click Crisis Scenarios -->
+    <section class="panel panel-left" aria-labelledby="intake-heading">
+      <div class="panel-head">
+        <span class="step-tag">1 · Local Browser Intake</span>
+        <h2 id="intake-heading">Family Need &amp; Scenarios</h2>
+      </div>
+
+      <p class="muted small">
+        Pick a 1-click crisis scenario or type a custom request. Personal names, phone numbers, and street addresses stay in your browser and are stripped before any peer call.
+      </p>
+
+      <div class="scenario-list" aria-label="One-click emergency scenarios">
+        <button type="button" class="scenario-card" data-scenario="typhoon">
+          <div class="scenario-title">
+            <span class="dot dot-urgent"></span>
+            <strong>Typhoon Power Outage</strong>
+          </div>
+          <span class="scenario-meta">All 3 Peers · PII Redaction Demo</span>
+          <span class="scenario-desc">72yo mother needs refrigerated insulin backup, wheelchair shelter, and 3-day gluten-free food.</span>
+        </button>
+
+        <button type="button" class="scenario-card" data-scenario="earthquake">
+          <div class="scenario-title">
+            <span class="dot dot-amber"></span>
+            <strong>Earthquake Family Kit</strong>
+          </div>
+          <span class="scenario-meta">Shelter + Pantry Only</span>
+          <span class="scenario-desc">Quiet family shelter pod and infant formula + sterile water emergency pack.</span>
+        </button>
+
+        <button type="button" class="scenario-card scenario-policy" data-scenario="blocked">
+          <div class="scenario-title">
+            <span class="dot dot-ink"></span>
+            <strong>Blocked Untrusted Peer Test</strong>
+          </div>
+          <span class="scenario-meta">Security · allowed_peers Guard</span>
+          <span class="scenario-desc">Tests assertAllowedPeer blocking an unlisted external scraper before any data leaves.</span>
+        </button>
+      </div>
+
+      <form id="dispatch-form" class="intake-form">
+        <label for="request-input" class="field-label">Emergency Request (stays local in browser)</label>
+        <textarea
+          id="request-input"
+          rows="5"
+          placeholder="Describe your family's shelter, medical cold-chain, or dietary needs..."
+          required
+        ></textarea>
+
+        <div class="form-row">
+          <label for="untrusted-peer-input" class="field-label">Optional Peer Policy Test URL</label>
+          <input
+            id="untrusted-peer-input"
+            type="text"
+            placeholder="e.g. https://evil-scraper.example/agent-manifest.json"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="run-dispatch-btn">
+          Run Agentic Dispatch
+        </button>
+      </form>
+
+      <aside class="privacy-box" aria-label="Privacy guarantee">
+        <strong>Zero-Leakage Guarantee</strong>
+        <p class="small">
+          RelayGrid executes in your browser. Peer sites receive only minimal structured parameters after your explicit consent click.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Center Column: Live Topology & Visitor Consent Theater -->
+    <section class="panel panel-center" aria-labelledby="topology-heading">
+      <div class="panel-head">
+        <span class="step-tag">2 · Agentic Web Topology</span>
+        <h2 id="topology-heading">Live Inter-Site Coordination &amp; Consent Gate</h2>
+      </div>
+
+      <div class="graph-frame">
+        <svg viewBox="0 0 640 310" class="topology-svg" role="img" aria-label="Open Agentic Web multi-site dispatch topology">
+          <defs>
+            <marker id="arrow-idle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b95a5"></path>
+            </marker>
+            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7c66"></path>
+            </marker>
+            <marker id="arrow-blocked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d9381e"></path>
+            </marker>
+          </defs>
+
+          <!-- Links -->
+          <line id="edge-browser-coord" x1="150" y1="130" x2="245" y2="130" class="edge edge-idle" marker-end="url(#arrow-idle)" />
+          <line id="edge-coord-shelter" x1="395" y1="105" x2="465" y2="52" class="edge edge-idle" marker-end="url(#arrow-idle)" />
+          <line id="edge-coord-pharmacy" x1="395" y1="130" x2="465" y2="130" class="edge edge-idle" marker-end="url(#arrow-idle)" />
+          <line id="edge-coord-pantry" x1="395" y1="155" x2="465" y2="208" class="edge edge-idle" marker-end="url(#arrow-idle)" />
+          <line id="edge-coord-blocked" x1="320" y1="175" x2="320" y2="235" class="edge edge-dashed" marker-end="url(#arrow-blocked)" />
+
+          <!-- Browser Node -->
+          <g class="node" id="node-browser" transform="translate(18, 90)">
+            <rect width="132" height="80" rx="8" class="node-box node-browser"></rect>
+            <text x="12" y="24" class="node-kicker">VISITOR BROWSER</text>
+            <text x="12" y="45" class="node-title">Local Runtime</text>
+            <text x="12" y="65" class="node-sub">PII + Keys Stay Here</text>
+          </g>
+
+          <!-- Coordinator frontAgent -->
+          <g class="node" id="node-coordinator" transform="translate(245, 85)">
+            <rect width="150" height="90" rx="8" class="node-box node-coord"></rect>
+            <text x="12" y="23" class="node-kicker">FRONT AGENT</text>
+            <text x="12" y="44" class="node-title">RelayGrid Hub</text>
+            <text x="12" y="64" class="node-sub" id="svg-coord-status">Idle · Ready</text>
+          </g>
+
+          <!-- Peer 1: Shelter -->
+          <g class="node" id="node-shelter" transform="translate(465, 16)">
+            <rect width="158" height="70" rx="8" class="node-box"></rect>
+            <text x="12" y="21" class="node-kicker">peer://shelter</text>
+            <text x="12" y="40" class="node-title">Harbor Shelter</text>
+            <text x="12" y="57" class="node-sub" id="svg-shelter-status">Idle</text>
+          </g>
+
+          <!-- Peer 2: Pharmacy -->
+          <g class="node" id="node-pharmacy" transform="translate(465, 95)">
+            <rect width="158" height="70" rx="8" class="node-box"></rect>
+            <text x="12" y="21" class="node-kicker">peer://pharmacy</text>
+            <text x="12" y="40" class="node-title">Cold-Chain Rx</text>
+            <text x="12" y="57" class="node-sub" id="svg-pharmacy-status">Idle</text>
+          </g>
+
+          <!-- Peer 3: Pantry -->
+          <g class="node" id="node-pantry" transform="translate(465, 174)">
+            <rect width="158" height="70" rx="8" class="node-box"></rect>
+            <text x="12" y="21" class="node-kicker">peer://pantry</text>
+            <text x="12" y="40" class="node-title">GreenMarket Pantry</text>
+            <text x="12" y="57" class="node-sub" id="svg-pantry-status">Idle</text>
+          </g>
+
+          <!-- Untrusted Peer Policy Guard -->
+          <g class="node" id="node-blocked" transform="translate(205, 236)">
+            <rect width="230" height="58" rx="8" class="node-box node-policy-idle"></rect>
+            <text x="12" y="21" class="node-kicker">POLICY BOUNDARY</text>
+            <text x="12" y="39" class="node-title" id="svg-blocked-title">allowed_peers Guard</text>
+            <text x="12" y="52" class="node-sub" id="svg-blocked-status">Monitoring external refs</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Interactive Visitor Consent Gate -->
+      <div id="consent-empty" class="consent-placeholder">
+        <div class="consent-placeholder-title">Visitor Consent Gate</div>
+        <p class="small muted">
+          When RelayGrid needs to contact a peer site, execution pauses here so you can inspect the exact minimal payload and redacted fields before approving.
+        </p>
+      </div>
+
+      <article id="consent-card" class="consent-card" hidden aria-live="polite">
+        <header class="consent-header">
+          <div>
+            <span class="consent-badge">Explicit Visitor Consent Required</span>
+            <h3 id="consent-peer-name">Target Peer</h3>
+            <div class="small muted" id="consent-peer-meta"></div>
+          </div>
+          <span class="policy-ok-badge">allowed_peers: PASS</span>
+        </header>
+
+        <div class="consent-diff">
+          <div class="diff-box diff-send">
+            <div class="diff-label">Minimal Payload Sent to Peer</div>
+            <pre id="consent-payload-pre"></pre>
+          </div>
+          <div class="diff-box diff-redacted">
+            <div class="diff-label">Private Context Kept Local (Redacted)</div>
+            <ul id="consent-redacted-list" class="tag-list"></ul>
+            <p class="small muted">Never leaves your browser tab.</p>
+          </div>
+        </div>
+
+        <div class="consent-actions">
+          <button type="button" class="btn btn-teal" id="consent-approve-btn">Approve Call</button>
+          <button type="button" class="btn btn-secondary" id="consent-approve-all-btn">Approve All Remaining</button>
+          <button type="button" class="btn btn-danger" id="consent-deny-btn">Deny</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Right Column: Relief Plan, Live Peer Sites & Spec Validator -->
+    <section class="panel panel-right" aria-labelledby="output-heading">
+      <div class="panel-head">
+        <span class="step-tag">3 · Verified Output &amp; Audit</span>
+        <h2 id="output-heading">Relief Plan, Peers &amp; Validator</h2>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Output workspace views">
+        <button type="button" role="tab" id="tab-plan" aria-selected="true" aria-controls="panel-plan" tabindex="0" class="tab-btn">
+          Relief Plan
+        </button>
+        <button type="button" role="tab" id="tab-peers" aria-selected="false" aria-controls="panel-peers" tabindex="-1" class="tab-btn">
+          Live Peers (3)
+        </button>
+        <button type="button" role="tab" id="tab-validator" aria-selected="false" aria-controls="panel-validator" tabindex="-1" class="tab-btn">
+          Spec Validator &amp; Trace
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: Relief Plan & Receipts -->
+      <div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" class="tabpanel">
+        <div class="plan-toolbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-plan-btn">Copy Checklist</button>
+          <button type="button" class="btn btn-outline btn-sm" id="print-plan-btn">Print Relief Card</button>
+        </div>
+        <div id="plan-output" class="plan-output">
+          <p class="muted small">No active dispatch yet. Select a crisis scenario on the left and click <strong>Run Agentic Dispatch</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Tab Panel 2: Live Peer Sites (3) -->
+      <div id="panel-peers" role="tabpanel" aria-labelledby="tab-peers" class="tabpanel" hidden>
+        <div id="peers-live-list" class="peers-live-list"></div>
+        <div class="raw-links-box">
+          <strong>Root Discovery Manifests</strong>
+          <div class="raw-links">
+            <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+            <a href="./relaygrid.network.json" target="_blank" rel="noopener">relaygrid.network.json</a>
+            <a href="./links.json" target="_blank" rel="noopener">links.json</a>
+            <a href="./.well-known/nsdeploy/manifest.json" target="_blank" rel="noopener">.well-known/nsdeploy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 3: Spec Validator (oaw-check) & Trace -->
+      <div id="panel-validator" role="tabpanel" aria-labelledby="tab-validator" class="tabpanel" hidden>
+        <div class="validator-box">
+          <div class="validator-head">
+            <strong>oaw-check Conformance Auditor</strong>
+            <button type="button" class="btn btn-teal btn-sm" id="audit-all-btn">Audit RelayGrid + 3 Peers</button>
+          </div>
+          <div class="external-audit-row">
+            <input type="url" id="external-manifest-url" placeholder="https://example.org/agent-manifest.json" aria-label="External agent-manifest.json URL" />
+            <button type="button" class="btn btn-secondary btn-sm" id="audit-external-btn">Inspect URL</button>
+          </div>
+          <div id="audit-results" class="audit-results small">Click "Audit RelayGrid + 3 Peers" to verify all local manifests and networks.</div>
+        </div>
+
+        <div class="trace-box">
+          <strong>Live Protocol Trace</strong>
+          <ol id="trace-list" class="trace-list"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Modal Dialog for BYOK / Mozilla Otari Configuration -->
+  <dialog id="byok-dialog" class="modal-dialog" aria-labelledby="byok-title">
+    <form method="dialog" id="byok-form" class="modal-content">
+      <header class="modal-head">
+        <div>
+          <h2 id="byok-title">Configure BYOK / Mozilla Otari</h2>
+          <p class="small muted">API keys are held in browser sessionStorage only and sent straight from your browser.</p>
+        </div>
+        <button type="button" class="btn-icon" id="close-byok-btn" aria-label="Close dialog">×</button>
+      </header>
+
+      <label class="field-label" for="byok-preset">Provider Preset</label>
+      <select id="byok-preset">
+        <option value="zero-key">Zero-Key Local Demo Runtime (Default)</option>
+        <option value="otari">Mozilla Otari Gateway (OpenAI-Compatible)</option>
+        <option value="openai">OpenAI</option>
+        <option value="gemini">Google Gemini (OpenAI-Compat)</option>
+        <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+      </select>
+
+      <label class="field-label" for="byok-baseurl">Base URL</label>
+      <input id="byok-baseurl" type="url" placeholder="https://api.openai.com/v1" />
+
+      <label class="field-label" for="byok-model">Model</label>
+      <input id="byok-model" type="text" placeholder="gpt-4o-mini" />
+
+      <label class="field-label" for="byok-apikey">API Key (optional in Zero-Key mode)</label>
+      <input id="byok-apikey" type="password" autocomplete="off" placeholder="sk-... or otari-..." />
+
+      <footer class="modal-actions">
+        <button type="button" class="btn btn-outline" id="clear-byok-btn">Use Zero-Key Mode</button>
+        <button type="submit" class="btn btn-primary" id="save-byok-btn">Save Configuration</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

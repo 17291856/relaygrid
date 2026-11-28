@@ -1,0 +1,21 @@
+{
+  "name": "GreenMarket Relief Pantry — Dietary & Infant Aid Peer",
+  "version": "1.0.0",
+  "description": "Independent mutual-aid pantry Open Agentic Web node supplying gluten-free ration boxes, infant formula packs, and senior soft-meal kits.",
+  "networks": [
+    {
+      "name": "pantry",
+      "front_man": "pantry_supply_agent",
+      "hocon": "./pantry.network.json"
+    }
+  ],
+  "allowed_peers": "open",
+  "actions": {
+    "module": "./actions.js",
+    "agentTools": [
+      "check_pantry_packs",
+      "reserve_relief_pack",
+      "release_relief_pack"
+    ]
+  }
+}

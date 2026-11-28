@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "description": "GreenMarket Relief Pantry network"
+  },
+  "commondefs": {
+    "spec_version": "worldwide-agentic-web-mvp-1.0",
+    "facility_type": "community_food_pantry",
+    "privacy_policy": "no_household_pii_stored"
+  },
+  "tools": [
+    {
+      "name": "pantry_supply_agent",
+      "function": {
+        "description": "Front intake agent for GreenMarket Relief Pantry. Matches dietary, infant, and senior nutrition needs to available emergency ration packs and issues anonymous pickup codes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "need": {
+              "type": "string",
+              "description": "Structured dietary or infant emergency food requirement."
+            },
+            "quantity": {
+              "type": "integer",
+              "description": "Number of ration packs requested."
+            }
+          },
+          "required": [
+            "need"
+          ]
+        }
+      },
+      "instructions": "Use allergen_matcher to select the safest dietary pack and issue an anonymous pickup code via reserve_relief_pack without requesting household names or phone numbers.",
+      "tools": [
+        "allergen_matcher",
+        "check_pantry_packs",
+        "reserve_relief_pack",
+        "release_relief_pack"
+      ]
+    },
+    {
+      "name": "allergen_matcher",
+      "function": {
+        "description": "Maps dietary restrictions, infant formula needs, and senior soft-meal needs to verified relief pantry pack keys.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dietaryConstraint": {
+              "type": "string",
+              "description": "Constraint such as gluten-free, infant-formula, or senior-soft."
+            }
+          },
+          "required": [
+            "dietaryConstraint"
+          ]
+        }
+      },
+      "instructions": "Map gluten-free requests to gluten_free_3day, infant requests to infant_formula_packs, and elderly soft-diet requests to senior_soft_meals.",
+      "tools": []
+    }
+  ]
+}

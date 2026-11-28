@@ -1,0 +1,20 @@
+{
+  "name": "relaygrid",
+  "version": "1.0.0",
+  "description": "RelayGrid: Open Agentic Web decentralized community emergency & mutual-aid coordination hub with 3 interoperable peer micro-sites, explicit consent gate, BYOK/Otari runtime, and oaw-check validator.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/runtime.test.mjs",
+    "validate": "node tools/oaw-check.mjs ."
+  },
+  "keywords": [
+    "open-agentic-web",
+    "agentic-web",
+    "webmcp",
+    "otari",
+    "civic-tech",
+    "decentralized-agents"
+  ],
+  "license": "MIT"
+}

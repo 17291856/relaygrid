@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "description": "Civic Cold-Chain Pharmacy network"
+  },
+  "commondefs": {
+    "spec_version": "worldwide-agentic-web-mvp-1.0",
+    "facility_type": "community_pharmacy",
+    "privacy_policy": "no_patient_phi_stored"
+  },
+  "tools": [
+    {
+      "name": "coldchain_pharmacist_agent",
+      "function": {
+        "description": "Front intake agent for Civic Cold-Chain Pharmacy. Checks refrigerated emergency medical kit stock and issues anonymous hold codes without collecting patient identity.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "need": {
+              "type": "string",
+              "description": "Structured cold-chain or rehydration supply requirement."
+            },
+            "quantity": {
+              "type": "integer",
+              "description": "Number of kits or cold-box slots requested."
+            }
+          },
+          "required": [
+            "need"
+          ]
+        }
+      },
+      "instructions": "Verify cold-chain viability using cold_storage_verifier and reserve the minimal requested supply with an anonymous pickup token. Never store patient names, DOB, or phone numbers.",
+      "tools": [
+        "cold_storage_verifier",
+        "check_cold_chain_stock",
+        "hold_cold_chain_kit",
+        "release_cold_chain_kit"
+      ]
+    },
+    {
+      "name": "cold_storage_verifier",
+      "function": {
+        "description": "Maps structured medical refrigeration needs to verified 2-8C backup kits or solar cold-box slots.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "temperatureBand": {
+              "type": "string",
+              "description": "Target temperature stability requirement such as 2-8C."
+            },
+            "pediatric": {
+              "type": "boolean",
+              "description": "Whether pediatric oral rehydration supplies are needed."
+            }
+          },
+          "required": [
+            "temperatureBand"
+          ]
+        }
+      },
+      "instructions": "Select insulin_cool_packs for portable 2-8C insulin transport, solar_cold_boxes for extended outage storage, or pediatric_electrolytes for child hydration kits.",
+      "tools": []
+    }
+  ]
+}
